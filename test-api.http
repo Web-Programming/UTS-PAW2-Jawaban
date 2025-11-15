@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000
+
+### Create Article (valid)
+POST {{baseUrl}}/api/articles
+Content-Type: application/json
+Accept: application/json
+
+{
+	"title": "Pemanfaatan Teknologi Cloud dan Microservices untuk Skalabilitas Aplikasi Modern pada Industri Digital di Indonesia Saat Ini",
+	"description": "Ringkasan singkat tentang bagaimana cloud dan microservices meningkatkan skalabilitas dan keandalan aplikasi.",
+	"content": "Isi artikel penuh tentang praktik terbaik penerapan cloud-native, orkestrasi container, observability, dan strategi deployment berkelanjutan.",
+	"author": "Moderator",
+	"category": "Teknologi"
+}
+
+### Get All Articles
+GET {{baseUrl}}/api/articles
+Accept: application/json
+
+### Get Article Detail (replace {{articleId}} with real ID from create response)
+GET {{baseUrl}}/api/articles/{{articleId}}
+Accept: application/json
+
+### Create Article (invalid: title too short -> should return 400)
+POST {{baseUrl}}/api/articles
+Content-Type: application/json
+Accept: application/json
+
+{
+	"title": "Judul pendek",
+	"description": "Deskripsi maksimal 300 karakter.",
+	"content": "Konten artikel",
+	"author": "Moderator",
+	"category": "Teknologi"
+}
+
